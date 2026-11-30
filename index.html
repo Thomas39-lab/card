@@ -29,8 +29,10 @@ h1{font-size:30px;letter-spacing:.2px}
 .row b{display:block;font-size:12px;font-weight:600;color:#8ea2c8;text-transform:uppercase;letter-spacing:.6px}
 .row span{font-size:17px;font-weight:600}
 .row div{flex:1}
-button,.save{font:inherit;cursor:pointer}
+button,.copy,.save{font:inherit;cursor:pointer}
 .copy{padding:9px 16px;border-radius:10px;border:0;background:#fff;color:#0b1220;font-weight:700;font-size:14px}
+.wa{background:#25d366;color:#05260f;text-decoration:none}
+#wq{display:block;width:220px;max-width:70%;margin:4px auto 10px;border-radius:14px;background:#fff;padding:8px}
 .save{display:block;margin-top:18px;padding:15px;border-radius:14px;border:1.5px solid #9fc4ff;color:#9fc4ff;text-decoration:none;font-weight:700}
 footer{margin-top:26px;font-size:12px;color:#5f7299}
 </style>
@@ -54,8 +56,10 @@ footer{margin-top:26px;font-size:12px;color:#5f7299}
   </a>
   <p class="hint">Let's talk on Telegram · @ThomasS38</p>
 
-  <div class="row"><div><b>WhatsApp</b><span>ThomasVP38</span></div><button class="copy" data-copy="ThomasVP38">Copy</button></div>
-  <div class="row"><div><b>WeChat</b><span>VPAgency</span></div><button class="copy" data-copy="VPAgency">Copy</button></div>
+  <div class="row"><div><b>WhatsApp</b><span>ThomasVP38</span></div><a class="copy wa" href="https://wa.me/84349762106">Chat</a><button class="copy" data-copy="ThomasVP38">Copy</button></div>
+  <div class="row"><div><b>WeChat 微信</b><span>VPAgency</span></div><button class="copy" data-copy="VPAgency">Copy</button></div>
+  <!-- WeChat QR: shows only if wechat-qr.png exists in the repo -->
+  <img id="wq" src="wechat-qr.png" alt="WeChat QR code 微信二维码" hidden onload="this.hidden=false" onerror="this.remove()">
 
   <a class="save" href="thomas.vcf" download="Thomas.vcf">Save contact</a>
   <footer>Affiliate World Asia · Bangkok 2026</footer>
