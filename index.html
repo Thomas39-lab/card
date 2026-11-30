@@ -26,7 +26,10 @@ h1{font-size:30px;letter-spacing:.2px}
 .tab{flex:1;padding:11px 4px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.06);color:#c8d6f0;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tab[aria-selected=true]{background:#fff;color:#0b1220;border-color:#fff}
 .panel{padding:18px 14px 16px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-.panel[hidden]{display:none}
+.panel[hidden],.acct[hidden]{display:none}
+.pills{display:flex;gap:6px;margin:8px 0 4px}
+.pill{flex:1;padding:8px 4px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#c8d6f0;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pill[aria-selected=true]{background:#2aabee;border-color:#2aabee;color:#fff}
 .panel b{display:block;font-size:13px;color:#8ea2c8;text-transform:uppercase;letter-spacing:.8px}
 .id{margin:4px 0 2px;font-size:32px;font-weight:800;word-break:break-all}
 .sub{font-size:20px;font-weight:600;color:#9fc4ff}
@@ -59,12 +62,17 @@ footer{margin-top:26px;font-size:12px;color:#5f7299}
     <button class="tab" role="tab" data-p="wc" aria-selected="false">WeChat 微信</button>
     <button class="tab" role="tab" data-p="wa" aria-selected="false">WhatsApp</button>
   </div>
-  <section class="panel" id="tg"><b>Telegram</b><div class="id">@ThomasS38</div><div class="sub">Let's talk on Telegram</div>
-    <img src="telegram-qr.png" alt="Telegram QR code"><div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
+  <section class="panel" id="tg"><b>Telegram</b>
+    <div class="pills"><button class="pill" data-a="t1" aria-selected="true">@ThomasS38</button><button class="pill" data-a="t2" aria-selected="false">@ThomasVP38</button></div>
+    <div class="acct" id="t1"><div class="id">@ThomasS38</div><div class="sub">Let's talk on Telegram</div>
+      <img src="telegram-qr.png" data-cap="@ThomasS38" alt="Telegram QR code @ThomasS38"></div>
+    <div class="acct" id="t2" hidden><div class="id">@ThomasVP38</div><div class="sub">Let's talk on Telegram</div>
+      <img src="telegram2-qr.png" data-cap="@ThomasVP38" alt="Telegram QR code @ThomasVP38"></div>
+    <div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
   <section class="panel" id="wc" hidden><b>WeChat 微信</b><div class="id">VPAgency</div><div class="sub">微信搜索 / Search ID</div>
-    <img src="wechat-qr.jpg" alt="WeChat QR code 微信二维码"><div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
+    <img data-cap="VPAgency" src="wechat-qr.jpg" alt="WeChat QR code 微信二维码"><div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
   <section class="panel" id="wa" hidden><b>WhatsApp</b><div class="id">ThomasVP38</div><div class="sub">+84 34 976 2106</div>
-    <img src="whatsapp-qr.jpg" alt="WhatsApp QR code"><div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
+    <img data-cap="ThomasVP38" src="whatsapp-qr.jpg" alt="WhatsApp QR code"><div class="hint">Scan the QR or search the ID · tap QR to enlarge</div></section>
 
   <a class="save" href="thomas.vcf" download="Thomas.vcf">Save contact</a>
   <footer>Affiliate World Asia · Bangkok 2026</footer>
@@ -76,7 +84,10 @@ tabs.forEach(function(t){t.addEventListener('click',function(){
   tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
   document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==t.dataset.p})})});
 document.querySelectorAll('.panel img').forEach(function(i){i.addEventListener('click',function(){
-  document.getElementById('lbi').src=i.src;document.getElementById('lbc').textContent=i.parentNode.querySelector('.id').textContent;lb.hidden=false})});
+  document.getElementById('lbi').src=i.src;document.getElementById('lbc').textContent=i.dataset.cap;lb.hidden=false})});
+document.querySelectorAll('.pill').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('.pill').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+  document.querySelectorAll('.acct').forEach(function(p){p.hidden=p.id!==t.dataset.a})})});
 lb.addEventListener('click',function(){lb.hidden=true});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
 </script>
