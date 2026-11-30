@@ -25,14 +25,19 @@ h1{font-size:30px;letter-spacing:.2px}
 .tg{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;text-decoration:none;font-size:20px;font-weight:700;box-shadow:0 10px 30px rgba(42,171,238,.4)}
 .tg svg{width:28px;height:28px;fill:#fff}
 .hint{margin:8px 0 22px;font-size:13px;color:#8ea2c8}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-align:left}
+.row{padding:12px 14px;margin-bottom:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-align:left}
 .row b{display:block;font-size:12px;font-weight:600;color:#8ea2c8;text-transform:uppercase;letter-spacing:.6px}
 .row span{font-size:17px;font-weight:600}
-.row div{flex:1}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .copy{flex:1;text-align:center}
 button,.copy,.save{font:inherit;cursor:pointer}
 .copy{padding:9px 16px;border-radius:10px;border:0;background:#fff;color:#0b1220;font-weight:700;font-size:14px}
 .wa{background:#25d366;color:#05260f;text-decoration:none}
-#wq{display:block;width:220px;max-width:70%;margin:4px auto 10px;border-radius:14px;background:#fff;padding:8px}
+#lb{position:fixed;inset:0;z-index:9;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:14px}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:75vh;object-fit:contain}
+#lb p{font-weight:700}
+#lb button{padding:12px 36px;border:0;border-radius:12px;background:#0b1220;color:#fff;font-size:16px;font-weight:700}
 .save{display:block;margin-top:18px;padding:15px;border-radius:14px;border:1.5px solid #9fc4ff;color:#9fc4ff;text-decoration:none;font-weight:700}
 footer{margin-top:26px;font-size:12px;color:#5f7299}
 </style>
@@ -56,14 +61,15 @@ footer{margin-top:26px;font-size:12px;color:#5f7299}
   </a>
   <p class="hint">Let's talk on Telegram · @ThomasS38</p>
 
-  <div class="row"><div><b>WhatsApp</b><span>ThomasVP38</span></div><a class="copy wa" href="https://wa.me/84349762106">Chat</a><button class="copy" data-copy="ThomasVP38">Copy</button></div>
-  <div class="row"><div><b>WeChat 微信</b><span>VPAgency</span></div><button class="copy" data-copy="VPAgency">Copy</button></div>
-  <!-- WeChat QR: shows only if wechat-qr.png exists in the repo -->
-  <img id="wq" src="wechat-qr.png" alt="WeChat QR code 微信二维码" hidden onload="this.hidden=false" onerror="this.remove()">
+  <div class="row"><div><b>WhatsApp</b><span>ThomasVP38</span></div>
+    <div class="acts"><a class="copy wa" href="https://wa.me/84349762106">Chat</a><button class="copy" data-qr="whatsapp-qr.jpg" data-cap="WhatsApp · ThomasVP38">Show QR</button><button class="copy" data-copy="ThomasVP38">Copy</button></div></div>
+  <div class="row"><div><b>WeChat 微信</b><span>VPAgency</span></div>
+    <div class="acts"><button class="copy" data-qr="wechat-qr.jpg" data-cap="WeChat 微信 · VPAgency">Show QR 二维码</button><button class="copy" data-copy="VPAgency">Copy</button></div></div>
 
   <a class="save" href="thomas.vcf" download="Thomas.vcf">Save contact</a>
   <footer>Affiliate World Asia · Bangkok 2026</footer>
 </main>
+<div id="lb" hidden><p id="lbc"></p><img id="lbi" alt="QR code"><button id="lbx">Close</button></div>
 <script>
 document.querySelectorAll('.copy').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -72,6 +78,11 @@ document.querySelectorAll('.copy').forEach(function(btn){
     else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}
   });
 });
+var lb=document.getElementById('lb');
+document.querySelectorAll('[data-qr]').forEach(function(b){b.addEventListener('click',function(){
+  document.getElementById('lbi').src=b.dataset.qr;document.getElementById('lbc').textContent=b.dataset.cap;lb.hidden=false})});
+lb.addEventListener('click',function(){lb.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
 </script>
 </body>
 </html>
